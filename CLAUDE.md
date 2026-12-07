@@ -1,0 +1,2 @@
+# CMP Demo Store — chỉ dẫn bắt buộc cho Claude Code
+Đọc AGENTS.md, README.md và toàn bộ docs/01 đến docs/07 trước khi sửa code. Thực hiện theo docs/06, cập nhật PROGRESS.md sau mỗi task. Đây là project độc lập để demo CMP, không phải CMP Admin. Không sửa repository CMP. Không tự tạo contract CMP. Ưu tiên website chạy được, giao diện đẹp, ít phụ thuộc. Tự triển khai, chạy kiểm thử và sửa lỗi; chỉ hỏi khi có blocker thực sự. Không commit/push nếu chưa được yêu cầu.

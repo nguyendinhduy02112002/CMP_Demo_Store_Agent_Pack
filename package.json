@@ -1,0 +1,42 @@
+{
+  "name": "cmp-demo-store",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ABC Retail — cửa hàng demo độc lập để trình diễn tích hợp CMP (MOCK/LIVE)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web,t3 -c blue,green,magenta \"npm:dev:api\" \"npm:dev:web\" \"npm:dev:t3\"",
+    "dev:api": "node --disable-warning=ExperimentalWarning --watch-path=server server/index.js",
+    "dev:web": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "start": "concurrently -k -n web,t3 -c blue,magenta \"npm:start:web\" \"npm:start:t3\"",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"tests/server/**/*.test.js\"",
+    "test:e2e": "npm run build && playwright test",
+    "db:reset": "node --disable-warning=ExperimentalWarning server/db/reset-cli.js",
+    "test:all": "npm test && npm run test:e2e",
+    "dev:t3": "node --disable-warning=ExperimentalWarning --watch-path=t3-service t3-service/server.js",
+    "start:web": "node --disable-warning=ExperimentalWarning server/index.js",
+    "start:t3": "node --disable-warning=ExperimentalWarning t3-service/server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "lucide-react": "^1.80.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "concurrently": "^10.0.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

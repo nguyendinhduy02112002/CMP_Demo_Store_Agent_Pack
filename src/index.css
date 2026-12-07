@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --color-brand-50: #eff6ff;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: hidden; }
+body { min-height: 100dvh; }
+
+@utility container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-blue-700 text-white hover:bg-blue-800; }
+@utility btn-outline { @apply btn border border-slate-300 bg-white text-slate-800 hover:border-blue-400 hover:text-blue-800; }
+@utility btn-ghost { @apply btn text-slate-700 hover:bg-slate-100; }
+@utility btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+/* Nút Đồng ý / Từ chối dùng CHUNG một style để nổi bật tương đương */
+@utility btn-consent { @apply btn bg-blue-700 text-white hover:bg-blue-800; }
+@utility btn-sm { @apply min-h-9 rounded-lg px-3 py-1.5 text-xs; }
+@utility card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm; }
+@utility input { @apply block min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none sm:text-sm; }
+@utility input-error { @apply border-red-500 focus:border-red-600 focus:ring-red-600/20; }
+@utility label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
+@utility field-error { @apply mt-1 text-xs font-medium text-red-600; }
+@utility switch { @apply relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-300 transition before:absolute before:top-0.5 before:left-0.5 before:h-5 before:w-5 before:rounded-full before:bg-white before:shadow before:transition checked:bg-blue-700 checked:before:translate-x-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }

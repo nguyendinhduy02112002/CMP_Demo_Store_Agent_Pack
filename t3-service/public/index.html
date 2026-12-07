@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T3 Partner — CRM & Analytics (Demo)</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap row">
+      <div class="brand"><span class="logo">T3</span><div><strong>Partner Data Hub</strong><small>Hệ thống T3 độc lập — nhận dữ liệu từ Customer Backend và Consent Webhook trực tiếp từ CMP</small></div></div>
+      <div class="row gap">
+        <span id="mode" class="pill">…</span>
+        <span id="cmp" class="pill">CMP …</span>
+        <label class="small"><input type="checkbox" id="auto" checked /> Tự làm mới</label>
+        <button id="reset" class="btn danger">Reset dữ liệu T3</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="note">Demo — dữ liệu tổng hợp. Mọi hành động (email/SMS/quảng cáo) chỉ là mô phỏng, không gửi thật. Dữ liệu cá nhân hiển thị đã được che.</p>
+    <section class="grid2" id="integrations"></section>
+
+    <section class="card">
+      <h2>Bản ghi khách hàng tại T3</h2>
+      <div class="scroll"><table id="records"><thead><tr>
+        <th>Tích hợp</th><th>Tham chiếu</th><th>Hồ sơ</th><th>Binding</th><th>Consent T3 biết (qua webhook)</th><th>Hành động</th>
+      </tr></thead><tbody></tbody></table></div>
+      <p id="records-empty" class="muted">Chưa có bản ghi. Backend web chỉ gửi dữ liệu khi khách đã đồng ý mục đích tương ứng.</p>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h2>Trạng thái chờ bản ghi (webhook tới trước dữ liệu)</h2>
+        <ul id="pending" class="list"></ul>
+      </div>
+      <div class="card">
+        <h2>Webhook inbox (event_id đã xử lý)</h2>
+        <ul id="inbox" class="list"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Nhật ký hoạt động T3</h2>
+      <div id="result" class="result" hidden></div>
+      <ul id="activity" class="list mono"></ul>
+    </section>
+  </main>
+  <script src="/dashboard.js"></script>
+</body>
+</html>
